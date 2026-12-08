@@ -10,6 +10,7 @@
     "target": "es2016",
     "esModuleInterop": true,
     "declaration": true,
+    "skipLibCheck": true,
     "types": [
       "@types/jest"
     ]

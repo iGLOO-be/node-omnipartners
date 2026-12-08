@@ -13,7 +13,7 @@ export interface IContextOptions<T = {}> {
 export class Context<T = {}> {
   public readonly omnipartners: Omnipartners;
   public readonly userTokenHelper: UserTokenHelper<T>;
-  public readonly userHelper: UserHelper;
+  public readonly userHelper: UserHelper<T>;
   public readonly productsDataLoader: ProductsDataLoader;
 
   constructor({
@@ -27,7 +27,7 @@ export class Context<T = {}> {
       userTokenSecret,
       userTokenSignOptions,
     );
-    this.userHelper = new UserHelper(userHelperOptions || {});
+    this.userHelper = new UserHelper<T>(userHelperOptions || {});
     this.productsDataLoader = new ProductsDataLoader({ omnipartners });
   }
 }
