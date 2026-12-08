@@ -121,7 +121,10 @@ export default class Request extends EventEmitter {
             for await (const chunk of value) {
               chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
             }
-            formData.append(key, new Blob([Buffer.concat(chunks)]));
+            formData.append(
+              key,
+              new Blob([new Uint8Array(Buffer.concat(chunks))]),
+            );
           } else if (
             value &&
             typeof value === "object" &&
@@ -132,7 +135,11 @@ export default class Request extends EventEmitter {
               value: Buffer;
               options: { filename: string };
             };
-            formData.append(key, new Blob([buf]), options.filename);
+            formData.append(
+              key,
+              new Blob([new Uint8Array(buf)]),
+              options.filename,
+            );
           } else {
             formData.append(key, String(value));
           }

@@ -11,7 +11,7 @@ class DirectCashbackVoucherBenefit {
   @Field()
   public id!: string;
 
-  @Field(() => [String] || String, { nullable: true })
+  @Field(() => [String], { nullable: true })
   public productId?: string | string[];
 
   @Field({ nullable: true })

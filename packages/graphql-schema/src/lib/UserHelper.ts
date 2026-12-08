@@ -7,10 +7,10 @@ export interface IUserHelperOptions<T = {}> {
   ) => Promise<IUserOptions<T>> | IUserOptions<T>;
 }
 
-export class UserHelper {
-  private readonly options: IUserHelperOptions;
+export class UserHelper<T = {}> {
+  private readonly options: IUserHelperOptions<T>;
 
-  constructor(options: IUserHelperOptions) {
+  constructor(options: IUserHelperOptions<T>) {
     this.options = options;
   }
 
