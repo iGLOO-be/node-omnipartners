@@ -17,6 +17,10 @@ export interface ILoyaltyRetrieveBalanceInput {
   user_id: string;
 }
 
+export type ILoyaltyTransactionHistoryReasonFilterMode =
+  | "inclusive"
+  | "exclusive";
+
 export interface ILoyaltyRetrieveTransactionHistoryInput {
   program_id: string;
   shop_id?: string;
@@ -27,6 +31,13 @@ export interface ILoyaltyRetrieveTransactionHistoryInput {
   starting_date?: string;
   ending_date?: string;
   filter_null_transactions?: "1";
+  /** One or more Clixray reason codes, comma-separated (OR when inclusive). */
+  reason?: string;
+  /**
+   * How `reason` is applied. Defaults to `inclusive` when omitted.
+   * @see https://doc.clixray.com/index.php?title=Retrieve_transaction_history
+   */
+  reason_filter_mode?: ILoyaltyTransactionHistoryReasonFilterMode;
   sort?:
     | "transaction_date ASC"
     | "transaction_date DESC"
@@ -408,7 +419,7 @@ export default class Loyalty extends Api {
     });
   }
 
-  @doc("https://doc.clixray.com/index.php/Retrieve_transaction_history")
+  @doc("https://doc.clixray.com/index.php?title=Retrieve_transaction_history")
   @filterInput([
     "program_id",
     "shop_id",
@@ -419,6 +430,8 @@ export default class Loyalty extends Api {
     "starting_date",
     "ending_date",
     "filter_null_transactions",
+    "reason",
+    "reason_filter_mode",
     "sort",
   ])
   public retrieveTransactionHistory(
