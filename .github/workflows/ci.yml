@@ -8,7 +8,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node-version: ["24", "26", "27"]
+        node-version: ["24", "26"]
         package:
           - name: omnipartners
             workspace: omnipartners
