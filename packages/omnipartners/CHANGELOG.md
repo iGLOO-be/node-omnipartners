@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [2.96.0](https://github.com/iGLOO-be/node-omnipartners/compare/omnipartners@2.95.0...omnipartners@2.96.0) (2026-12-08)
+
+
+### Features
+
+* **omnipartners:** expose reason filters on retrieveTransactionHistory ([8a83365](https://github.com/iGLOO-be/node-omnipartners/commit/8a8336531f261d9469de80eb92c970dfbacc68ac))
+
+
+
+
+
 # [2.95.0](https://github.com/iGLOO-be/node-omnipartners/compare/omnipartners@2.94.0...omnipartners@2.95.0) (2026-09-14)
 
 
