@@ -442,6 +442,10 @@ export default class Loyalty extends Api {
         1023: { message: "Transaction history records not found" },
         1024: { message: "Transaction history records retrieve error" },
         1067: { message: "Key not found" },
+        5012: {
+          message:
+            "Invalid transaction history reason or reason filter (unknown reason code in reason list).",
+        },
       },
       hashKeys: ["action", "program_id", "shop_id", "user_id"],
       retry: true,
