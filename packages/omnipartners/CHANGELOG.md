@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.96.2](https://github.com/iGLOO-be/node-omnipartners/compare/omnipartners@2.96.1...omnipartners@2.96.2) (2026-12-10)
+
+
+### Bug Fixes
+
+* **omnipartners:** map transacnhistory OP status 5012 to OPStatusError ([4cca04b](https://github.com/iGLOO-be/node-omnipartners/commit/4cca04b85fd16141d69701b42fb4276501846c85))
+
+
+
+
+
 ## [2.96.1](https://github.com/iGLOO-be/node-omnipartners/compare/omnipartners@2.96.0...omnipartners@2.96.1) (2026-12-08)
 
 **Note:** Version bump only for package omnipartners
