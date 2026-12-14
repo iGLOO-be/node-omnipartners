@@ -42,7 +42,7 @@ describe("appendHashToData", () => {
         referral_partner_ext_id: "EXT1",
         date_start: "2025-01-01",
         date_end: "2025-12-31",
-        date_filter_on: "CREATION",
+        date_type: "creation_date",
       },
       "80800aedf6a542f0d619b863f0c36f0c6403fb0a",
       "test-secret",
@@ -52,8 +52,8 @@ describe("appendHashToData", () => {
     expect(Object.keys(result).sort()).toEqual([
       "action",
       "date_end",
-      "date_filter_on",
       "date_start",
+      "date_type",
       "deal_ref",
       "hash",
       "key",
