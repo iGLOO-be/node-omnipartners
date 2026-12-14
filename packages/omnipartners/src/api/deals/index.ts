@@ -64,19 +64,22 @@ export type ISecureCodeStatus =
   | "PUBLISHED"
   | "CONFIRMED"
   | "USED"
+  | "READY_TO_USE"
   | "EXPIRED";
 
-export type ISecureCodeCountDateFilterOn =
-  | "CREATION"
-  | "UPDATE"
-  | "ts_created"
-  | "ts_updated";
+/** Date field used by date_start/date_end. Defaults to creation_date when omitted. */
+export type ISecureCodeDateType = "creation_date" | "expiry_date";
 
 export interface ISecureCodeByReferralPartnerListInput {
   partner_ext_id: string;
+  /**
+   * Deal reference filter. Several values: comma-separated string, spaces trimmed
+   * by the API (e.g. "REF_1, REF_2"). Maximum 5 references (error 3158).
+   */
   deal_ref?: string;
   status?: ISecureCodeStatus;
   search_filter?: string;
+  date_type?: ISecureCodeDateType;
   date_start?: string;
   date_end?: string;
   p_length?: string | number;
@@ -92,19 +95,30 @@ export interface ISecureCodeByReferralPartnerListItem {
 }
 
 export interface ISecureCodeCountInput {
+  /**
+   * Deal reference of the access codes. Several values: comma-separated string,
+   * spaces trimmed by the API (e.g. "REF_1, REF_2"). Maximum 5 references (error 3158).
+   */
   deal_ref: string;
   status?: ISecureCodeStatus;
   referral_partner_ext_id?: string;
+  date_type?: ISecureCodeDateType;
   date_start?: string;
   date_end?: string;
-  date_filter_on?: ISecureCodeCountDateFilterOn;
+}
+
+export interface ISecureCodeCountByDealRef {
+  deal_ref: string;
+  code_count: string | number;
 }
 
 export interface ISecureCodeCountItem {
   code_expiry_date: string;
-  code_count: string;
-  total_codes_count: string;
+  code_count: string | number;
+  total_codes_count: string | number;
   code_available_percentage: number;
+  /** Present when several deal_ref values were requested. One breakdown per returned row. */
+  counts_by_deal_ref?: ISecureCodeCountByDealRef;
 }
 
 export interface ISubscribeToDealInput {
@@ -1191,11 +1205,12 @@ export default class Deals extends Api {
   )
   @filterInput([
     "partner_ext_id", // (Required) Ext ID of the referral partner.
-    "deal_ref", // (Optional) Filtering secure code deal reference
-    "status", // (Optional) Status of the secure code. Valid values are 'ALL', 'AVAILABLE', 'PUBLISHED', 'CONFIRMED', 'USED', and 'EXPIRED'. Defaults to 'AVAILABLE' if not sent.
+    "deal_ref", // (Optional) Deal reference filter. Comma-separated, max 5 (e.g. "REF_1, REF_2").
+    "status", // (Optional) Status of the secure code. Valid values are 'ALL', 'AVAILABLE', 'PUBLISHED', 'CONFIRMED', 'USED', 'READY_TO_USE', and 'EXPIRED'. Defaults to 'AVAILABLE' if not sent.
     "search_filter", // (Optional) Filter secure codes containing this value (e.g. "RECO-").
-    "date_start", // (Optional) Filter on secure code creation date (YYYY-MM-DD).
-    "date_end", // (Optional) Filter on secure code creation date (YYYY-MM-DD).
+    "date_type", // (Optional) Date field for date_start/date_end. 'creation_date' (default) or 'expiry_date'.
+    "date_start", // (Optional) Inclusive start date (YYYY-MM-DD), applied to date_type.
+    "date_end", // (Optional) Inclusive end date (YYYY-MM-DD), applied to date_type.
     "p_length", // (Optional) Item per page
     "p_page", // (Optional) current page. start at 0
   ])
@@ -1233,7 +1248,12 @@ export default class Deals extends Api {
           },
           3129: {
             message:
-              'Invalid secure code status provided. Valid values are "ALL", "AVAILABLE", "PUBLISHED", "CONFIRMED", "USED", and "EXPIRED".',
+              'Invalid secure code status provided. Valid values are "ALL", "AVAILABLE", "PUBLISHED", "CONFIRMED", "USED", "READY_TO_USE", and "EXPIRED".',
+          },
+          3156: { message: "Invalid date type provided." },
+          3158: {
+            message:
+              "Invalid number of deal_refs provided. Only 5 references are allowed.",
           },
         },
       },
@@ -1242,12 +1262,12 @@ export default class Deals extends Api {
 
   @doc("https://doc.clixray.com/index.php?title=Get_secure_code_count")
   @filterInput([
-    "deal_ref", // (Required) Deal reference of the access codes.
-    "status", // (Optional) The status of the access code. Valid values are 'ALL', 'AVAILABLE', 'PUBLISHED', 'CONFIRMED', 'USED', and 'EXPIRED'.
+    "deal_ref", // (Required) Deal reference. Comma-separated, max 5 (e.g. "REF_1, REF_2").
+    "status", // (Optional) Status. Valid values are 'ALL', 'AVAILABLE', 'PUBLISHED', 'CONFIRMED', 'USED', 'READY_TO_USE', and 'EXPIRED'. Defaults to 'AVAILABLE'.
     "referral_partner_ext_id", // (Optional) Ext ID of the referral partner.
-    "date_start", // (Optional) Filter start date (YYYY-MM-DD).
-    "date_end", // (Optional) Filter end date (YYYY-MM-DD).
-    "date_filter_on", // (Optional) Date field used by date_start/date_end. Valid values are 'CREATION', 'UPDATE', 'ts_created', and 'ts_updated'.
+    "date_type", // (Optional) Date field for date_start/date_end. 'creation_date' (default) or 'expiry_date'.
+    "date_start", // (Optional) Inclusive start date (YYYY-MM-DD), applied to date_type.
+    "date_end", // (Optional) Inclusive end date (YYYY-MM-DD), applied to date_type.
   ])
   public getSecureCodeCount(data: ISecureCodeCountInput): Promise<{
     data:
@@ -1265,7 +1285,12 @@ export default class Deals extends Api {
         3062: { message: "Missing required parameters." },
         3129: {
           message:
-            'Invalid status provided. Valid values are "ALL", "AVAILABLE", "PUBLISHED", "CONFIRMED", "USED", and "EXPIRED".',
+            'Invalid status provided. Valid values are "ALL", "AVAILABLE", "PUBLISHED", "CONFIRMED", "USED", "READY_TO_USE", and "EXPIRED".',
+        },
+        3156: { message: "Invalid date type provided." },
+        3158: {
+          message:
+            "Invalid number of deal_refs provided. Only 5 references are allowed.",
         },
       },
     });
