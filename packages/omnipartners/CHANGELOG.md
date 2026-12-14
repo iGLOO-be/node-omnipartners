@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [2.97.0](https://github.com/iGLOO-be/node-omnipartners/compare/omnipartners@2.96.2...omnipartners@2.97.0) (2026-12-14)
+
+
+### Features
+
+* **omnipartners:** align secure code list and count with Clixray multi deal_ref ([802eff7](https://github.com/iGLOO-be/node-omnipartners/commit/802eff74fc52cdbc86f6ff65937dc4f99b23d68e))
+
+
+
+
+
 ## [2.96.2](https://github.com/iGLOO-be/node-omnipartners/compare/omnipartners@2.96.1...omnipartners@2.96.2) (2026-12-10)
 
 
